@@ -1,0 +1,48 @@
+﻿<Window x:Class="CarSeatShop.RegistrationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Реєстрація" Height="430" Width="560" WindowStartupLocation="CenterScreen"
+        Style="{StaticResource MainWindow}">
+    <Grid Margin="25">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.ColumnSpan="3" Style="{StaticResource Title}" Text="Реєстрація нового покупця"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Логін*:"/>
+            <TextBox Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Пароль*:"/>
+            <PasswordBox x:Name="pbPassword"/>
+            <TextBlock Text="Повторіть пароль*:"/>
+            <PasswordBox x:Name="pbRepeat"/>
+        </StackPanel>
+
+        <GroupBox Grid.Row="1" Grid.Column="2" Header="Додаткова інформація" Padding="8">
+            <StackPanel>
+                <TextBlock Text="Ім'я*:"/>
+                <TextBox Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Прізвище*:"/>
+                <TextBox Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="E-mail:"/>
+                <TextBox Text="{Binding Email}"/>
+                <TextBlock Text="Телефон:"/>
+                <TextBox Text="{Binding Phone}"/>
+            </StackPanel>
+        </GroupBox>
+
+        <DockPanel Grid.Row="2" Grid.ColumnSpan="3" LastChildFill="False" Margin="0,10,0,0">
+            <Button DockPanel.Dock="Left" Content="Назад" Click="Back_Click"/>
+            <Button DockPanel.Dock="Right" Content="Зареєструватися"
+                    Style="{StaticResource PrimaryButton}" Click="Register_Click"/>
+        </DockPanel>
+    </Grid>
+</Window>

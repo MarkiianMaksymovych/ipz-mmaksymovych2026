@@ -1,0 +1,55 @@
+<Window x:Class="CarSeatShop.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мої замовлення" Height="600" Width="900"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource MainWindow}" Loaded="Window_Loaded">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="160"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="tbTitle" Style="{StaticResource Title}" Text="Мої замовлення" HorizontalAlignment="Left"/>
+
+        <DataGrid x:Name="gridOrders" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" SelectionChanged="Orders_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Id}"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding CreatedAt}"/>
+                <DataGridTextColumn x:Name="colCustomer" Header="Покупець" Binding="{Binding CustomerName}" Visibility="Collapsed"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}"/>
+                <DataGridTextColumn Header="Доставка" Binding="{Binding Delivery}"/>
+                <DataGridTextColumn Header="Оплата" Binding="{Binding Payment}"/>
+                <DataGridTextColumn Header="Сума, грн" Binding="{Binding Total}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Margin="0,8,0,0">
+            <TextBlock x:Name="tbAddress" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <DataGrid x:Name="gridItems" Grid.Row="3" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Товар" Binding="{Binding SeatName}" Width="*"/>
+                <DataGridTextColumn Header="Ціна" Binding="{Binding Price}"/>
+                <DataGridTextColumn Header="Кількість" Binding="{Binding Quantity}"/>
+                <DataGridTextColumn Header="Сума" Binding="{Binding Sum}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <DockPanel Grid.Row="4" Margin="0,10,0,0">
+            <Button DockPanel.Dock="Right" Content="Закрити" Click="Close_Click"/>
+            <Button DockPanel.Dock="Right" Content="Оновити" Click="Refresh_Click"/>
+            <Button x:Name="btnCancel" DockPanel.Dock="Left" Content="Скасувати замовлення" Click="Cancel_Click"/>
+            <StackPanel x:Name="panelAdmin" DockPanel.Dock="Left" Orientation="Horizontal" Visibility="Collapsed">
+                <TextBlock Text="Новий статус:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ComboBox x:Name="cbStatus" Width="160" VerticalAlignment="Center" Margin="0"/>
+                <Button Content="Змінити статус" Style="{StaticResource PrimaryButton}" Click="SetStatus_Click"/>
+            </StackPanel>
+            <TextBlock/>
+        </DockPanel>
+    </Grid>
+</Window>

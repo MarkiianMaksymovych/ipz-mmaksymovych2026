@@ -1,0 +1,18 @@
+﻿<Window x:Class="CarSeatShop.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вхід" Height="360" Width="340" WindowStartupLocation="CenterScreen"
+        Style="{StaticResource MainWindow}">
+    <StackPanel Margin="30">
+        <TextBlock Style="{StaticResource Title}" Text="Автокрісла"/>
+        <TextBlock Text="Будь ласка, авторизуйтесь" HorizontalAlignment="Center" FontStyle="Italic"/>
+        <TextBlock Text="Логін:"/>
+        <TextBox Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}"/>
+        <TextBlock Text="Пароль:"/>
+        <PasswordBox x:Name="pbPassword"/>
+        <UniformGrid Columns="2" Margin="0,15,0,0">
+            <Button Content="Реєстрація" Click="Register_Click"/>
+            <Button Content="Вхід" Style="{StaticResource PrimaryButton}" Click="Login_Click"/>
+        </UniformGrid>
+    </StackPanel>
+</Window>

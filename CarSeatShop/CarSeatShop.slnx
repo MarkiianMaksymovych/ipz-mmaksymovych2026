@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CarSeatShop.csproj" />
+  <Project Path="../CarSeatShopServer/CarSeatShopServer.csproj" />
+  <Project Path="../ServerTestClient/ServerTestClient.csproj" />
+</Solution>
